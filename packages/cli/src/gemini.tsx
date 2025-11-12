@@ -126,6 +126,16 @@ export async function main() {
     process.exit(0);
   }
 
+  if (argv.info) {
+    console.log('Theme: ' + settings.merged.theme);
+    console.log('Authentication Method: ' + settings.merged.selectedAuthType);
+    console.log('Installed extensions:');
+    for (const extension of extensions) {
+      console.log(`- ${extension.config.name}`);
+    }
+    process.exit(0);
+  }
+
   // Set a default auth type if one isn't set.
   if (!settings.merged.selectedAuthType) {
     if (process.env.CLOUD_SHELL === 'true') {

@@ -57,6 +57,7 @@ export interface CliArgs {
   extensions: string[] | undefined;
   listExtensions: boolean | undefined;
   ideMode: boolean | undefined;
+  info: boolean | undefined;
 }
 
 export async function parseArguments(): Promise<CliArgs> {
@@ -181,6 +182,10 @@ export async function parseArguments(): Promise<CliArgs> {
     .option('ide-mode', {
       type: 'boolean',
       description: 'Run in IDE mode?',
+    })
+    .option('info', {
+      type: 'boolean',
+      description: 'Show project information.',
     })
 
     .version(await getCliVersion()) // This will enable the --version flag based on package.json
